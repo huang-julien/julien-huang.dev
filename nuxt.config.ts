@@ -41,7 +41,7 @@ export default defineNuxtConfig({
         },
       })
     },
-    "nitro-cloudflare-dev"
+    "nitro-cloudflare-dev", 
   ],
 
   build: {
@@ -53,9 +53,7 @@ export default defineNuxtConfig({
     // (`unhead/server`, `unhead/client`, ...), so the traced package ships
     // without dist/server.mjs and the server bundle crashes at runtime.
     // Inlining unhead sidesteps the broken trace.
-    externals: {
-      inline: ['unhead'],
-    },
+    noExternals: ['unhead'],
 
     preset: "cloudflare_module",
 
@@ -71,9 +69,11 @@ export default defineNuxtConfig({
   // Nuxt 5: Nitro v2 compatibility layer (h3 v1 imports, `nitropack` specifiers, v2 config shapes)
   nitroLegacy: true,
 
-  experimental: { 
-     componentIslands: 'vue-onigiri',
-     nitroViteEnvironment: true, 
+  experimental: {
+     componentIslands: {
+       selectiveClient: true,
+     },
+     nitroViteEnvironment: true,
   },
 
   hooks: {

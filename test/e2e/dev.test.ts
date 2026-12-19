@@ -18,13 +18,13 @@ describe('dev mode', () => {
     expect(html).toContain('Julien Huang')
   })
 
-  it('SSRs the onigiri island content on /work', async () => {
+  it('SSRs the island content on /work', async () => {
     const html = await $fetch<string>('/work')
     expect(html).toContain('Projects')
     expect(html).toContain('projects i')
   })
 
-  it('renders /work in a real browser without onigiri errors', async () => {
+  it('renders /work in a real browser without island errors', async () => {
     const page = await createPage()
     const errors: string[] = []
     page.on('pageerror', err => errors.push(`pageerror: ${err.message}`))
@@ -35,10 +35,10 @@ describe('dev mode', () => {
     await page.goto(url('/work'), { waitUntil: 'networkidle' })
     expect(await page.textContent('h1')).toContain('Projects')
 
-    const onigiriErrors = errors.filter(e =>
-      /onigiri|No loader registered|Hydration|hydration/i.test(e),
+    const islandErrors = errors.filter(e =>
+      /island|Hydration|hydration/i.test(e),
     )
-    expect(onigiriErrors).toEqual([])
+    expect(islandErrors).toEqual([])
     await page.close()
   })
 })

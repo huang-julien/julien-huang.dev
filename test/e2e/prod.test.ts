@@ -4,6 +4,8 @@ import { setup, $fetch, createPage, url } from '@nuxt/test-utils/e2e'
 
 await setup({
   rootDir: fileURLToPath(new URL('../..', import.meta.url)),
+  // The cloudflare_module output imports `cloudflare:` builtins that Node can't load
+  nuxtConfig: { nitro: { preset: 'node-server' } },
   browser: true,
   browserOptions: {
     type: 'chromium',
@@ -17,10 +19,10 @@ describe('production build', () => {
     expect(html).toContain('Julien Huang')
   })
 
-  it('SSRs the onigiri island content on /work', async () => {
+  it('SSRs the island content on /work', async () => {
     const html = await $fetch<string>('/work')
-    // Island content is rendered server-side through onigiri — if the
-    // serializer or codegen broke, the island slot would be empty.
+    // Island content is rendered server-side — if island rendering broke,
+    // the island slot would be empty.
     expect(html).toContain('Projects')
     expect(html).toContain('projects i')
   })
@@ -36,10 +38,10 @@ describe('production build', () => {
     await page.goto(url('/work'), { waitUntil: 'networkidle' })
     expect(await page.textContent('h1')).toContain('Projects')
 
-    const onigiriErrors = errors.filter(e =>
-      /onigiri|No loader registered|Hydration|hydration/i.test(e),
+    const islandErrors = errors.filter(e =>
+      /island|Hydration|hydration/i.test(e),
     )
-    expect(onigiriErrors).toEqual([])
+    expect(islandErrors).toEqual([])
     await page.close()
   })
 
@@ -50,7 +52,7 @@ describe('production build', () => {
 
     await page.goto(url('/'), { waitUntil: 'networkidle' })
     // Client-side nav to /work fetches the island payload and renders it
-    // through the onigiri deserializer in the browser.
+    // in the browser.
     await page.click('a[href="/work"]')
     await page.waitForFunction(
       () => document.body.textContent?.includes('projects i'),

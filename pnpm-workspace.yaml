@@ -30,25 +30,10 @@ minimumReleaseAgeExclude:
   - '@storybook/vue3-vite@0.0.0-pr-35247-sha-45858977'
   - eslint-plugin-storybook@0.0.0-pr-35247-sha-45858977 || 0.0.0-pr-35247-sha-b1e0dc56
   - storybook@0.0.0-pr-35247-sha-45858977 || 0.0.0-pr-35247-sha-b1e0dc56
-  - vue-onigiri@0.6.3
-  - '@nuxt/kit-nightly@5.0.0-29841792.9ceeba8c'
-  - '@nuxt/nitro-server-nightly@5.0.0-29841792.9ceeba8c'
-  - '@nuxt/schema-nightly@5.0.0-29841792.9ceeba8c'
-  - '@nuxt/vite-builder-nightly@5.0.0-29841792.9ceeba8c'
-  - '@nuxt/vite-server-nightly@5.0.0-29841792.9ceeba8c'
-  - nuxt-nightly@5.0.0-29841792.9ceeba8c
+  - '@nuxt/hints@1.1.5'
 
 # Force the Storybook graph onto the same PR-preview build so internal APIs line up.
 overrides:
-  # nuxt/nuxt#36217 (vue-onigiri) preview build, pinned to the commit nuxt's own deps point at so each package resolves once
-  nuxt: https://pkg.pr.new/nuxt/nuxt@ee90bd80b839306ab7e406c5372117fcb7d8b43f
-  '@nuxt/kit': https://pkg.pr.new/nuxt/nuxt/@nuxt/kit@ee90bd80b839306ab7e406c5372117fcb7d8b43f
-  '@nuxt/schema': https://pkg.pr.new/nuxt/nuxt/@nuxt/schema@ee90bd80b839306ab7e406c5372117fcb7d8b43f
-  '@nuxt/vite-builder': https://pkg.pr.new/nuxt/nuxt/@nuxt/vite-builder@ee90bd80b839306ab7e406c5372117fcb7d8b43f
-  '@nuxt/nitro-server': https://pkg.pr.new/nuxt/nuxt/@nuxt/nitro-server@ee90bd80b839306ab7e406c5372117fcb7d8b43f
-  '@nuxt/vite-server': https://pkg.pr.new/nuxt/nuxt/@nuxt/vite-server@ee90bd80b839306ab7e406c5372117fcb7d8b43f
-  # 20260927 adds a dev nitro plugin that Nuxt 5's import protection rejects
-  '@nuxt/cli': npm:@nuxt/cli-nightly@4.0.0-20260926-162335-6eaa0eb
   '@storybook/builder-vite': 0.0.0-pr-35247-sha-45858977
   '@storybook/csf-plugin': 0.0.0-pr-35247-sha-45858977
   '@storybook/vue3': 0.0.0-pr-35247-sha-45858977
