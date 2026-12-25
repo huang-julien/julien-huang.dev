@@ -19,14 +19,14 @@
     }
   
     &::before {
-      $h-side: if($horizontal == 'left', 'right', 'left');
+      $h-side: if(sass($horizontal == 'left'): 'right'; else: 'left');
       
       border-#{$vertical}-width: $width;
       border-#{$h-side}-width: $width;
     }
     
     &::after {
-      $v-side: if($vertical == 'top', 'bottom', 'top');
+      $v-side: if(sass($vertical == 'top'): 'bottom'; else: 'top');
       
       border-#{$v-side}-width: $width;
       border-#{$horizontal}-width: $width;

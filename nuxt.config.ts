@@ -66,22 +66,15 @@ export default defineNuxtConfig({
     }
   },
 
-  // Nuxt 5: Nitro v2 compatibility layer (h3 v1 imports, `nitropack` specifiers, v2 config shapes)
-  nitroLegacy: true,
+  routeRules: {
+    '/api/trmnl/agentscan': { cache: { maxAge: 60 * 15 } },
+  },
 
   experimental: {
      componentIslands: {
        selectiveClient: true,
      },
      nitroViteEnvironment: true,
-  },
-
-  hooks: {
-    // Nitro v3 dropped the v2 `build:` fs mount that @nuxt/content's dump handler reads during prerender
-    'nitro:config' (config) {
-      config.devStorage ||= {}
-      config.devStorage.build ||= { driver: 'fs', base: config.buildDir }
-    },
   },
 
   i18n: {

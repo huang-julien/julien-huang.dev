@@ -10,9 +10,6 @@ allowBuilds:
 ignoredBuiltDependencies:
   - vue-demi
 
-# pkg.pr.new builds depend on each other through tarball URLs
-blockExoticSubdeps: false
-
 # Nitro v3's dev bundle (.nuxt/dev) imports these module server deps by bare name
 publicHoistPattern:
   - '@intlify/h3'
@@ -20,24 +17,10 @@ publicHoistPattern:
   # lets Vite resolve @nuxtjs/mdc's `@nuxtjs/mdc > unified`-style optimizeDeps.include entries
   - '@nuxtjs/mdc'
 
-minimumReleaseAgeExclude:
-  - '@storybook/addon-a11y@0.0.0-pr-35247-sha-45858977 || 0.0.0-pr-35247-sha-b1e0dc56'
-  - '@storybook/addon-docs@0.0.0-pr-35247-sha-45858977 || 0.0.0-pr-35247-sha-b1e0dc56'
-  - '@storybook/builder-vite@0.0.0-pr-35247-sha-45858977'
-  - '@storybook/csf-plugin@0.0.0-pr-35247-sha-45858977'
-  - '@storybook/react-dom-shim@0.0.0-pr-35247-sha-45858977 || 0.0.0-pr-35247-sha-b1e0dc56'
-  - '@storybook/vue3@0.0.0-pr-35247-sha-45858977'
-  - '@storybook/vue3-vite@0.0.0-pr-35247-sha-45858977'
-  - eslint-plugin-storybook@0.0.0-pr-35247-sha-45858977 || 0.0.0-pr-35247-sha-b1e0dc56
-  - storybook@0.0.0-pr-35247-sha-45858977 || 0.0.0-pr-35247-sha-b1e0dc56
-  - '@nuxt/hints@1.1.5'
-
-# Force the Storybook graph onto the same PR-preview build so internal APIs line up.
+# Resolve every module's @nuxt/kit / @nuxt/schema to the Nuxt 5 nightly
 overrides:
-  '@storybook/builder-vite': 0.0.0-pr-35247-sha-45858977
-  '@storybook/csf-plugin': 0.0.0-pr-35247-sha-45858977
-  '@storybook/vue3': 0.0.0-pr-35247-sha-45858977
-  '@storybook/vue3-vite': 0.0.0-pr-35247-sha-45858977
+  '@nuxt/kit': npm:@nuxt/kit-nightly@5.0.0-2612251701-6fe04e4
+  '@nuxt/schema': npm:@nuxt/schema-nightly@5.0.0-2612251701-6fe04e4
 
 onlyBuiltDependencies:
   - '@parcel/watcher'
@@ -46,3 +29,11 @@ onlyBuiltDependencies:
   - esbuild
   - sharp
 
+minimumReleaseAgeExclude:
+  - '@nuxt/kit-nightly@5.0.0-2612251701-6fe04e4'
+  - '@nuxt/nitro-compat-nightly@5.0.0-2612251701-6fe04e4'
+  - '@nuxt/nitro-server-nightly@5.0.0-2612251701-6fe04e4'
+  - '@nuxt/schema-nightly@5.0.0-2612251701-6fe04e4'
+  - '@nuxt/vite-builder-nightly@5.0.0-2612251701-6fe04e4'
+  - '@nuxt/vite-server-nightly@5.0.0-2612251701-6fe04e4'
+  - nuxt-nightly@5.0.0-2612251701-6fe04e4
