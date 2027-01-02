@@ -19,8 +19,8 @@ publicHoistPattern:
 
 # Resolve every module's @nuxt/kit / @nuxt/schema to the Nuxt 5 nightly
 overrides:
-  '@nuxt/kit': npm:@nuxt/kit-nightly@5.0.0-2612251701-6fe04e4
-  '@nuxt/schema': npm:@nuxt/schema-nightly@5.0.0-2612251701-6fe04e4
+  '@nuxt/kit': npm:@nuxt/kit-nightly@5.0.0-2701021406-2b34630
+  '@nuxt/schema': npm:@nuxt/schema-nightly@5.0.0-2701021406-2b34630
 
 onlyBuiltDependencies:
   - '@parcel/watcher'
